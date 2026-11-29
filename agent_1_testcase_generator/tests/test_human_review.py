@@ -19,3 +19,32 @@ class TestHumanReviewNode:
             "decision": "approve",
             "feedback": "Looks good",
         }
+
+    def test_human_review_edit(self, monkeypatch):
+        monkeypatch.setattr(
+            "agent_1_testcase_generator.nodes.human_review.interrupt",
+            lambda message: {
+                "decision": "edit",
+                "feedback": "Add negative login scenarios",
+            },
+        )
+
+        result = human_review({})
+
+        assert result == {
+            "decision": "edit",
+            "feedback": "Add negative login scenarios",
+        }
+
+    def test_human_review_reject(self, monkeypatch):
+        monkeypatch.setattr(
+            "agent_1_testcase_generator.nodes.human_review.interrupt",
+            lambda message: {"decision": "reject"},
+        )
+
+        result = human_review({})
+
+        assert result == {
+            "decision": "reject",
+            "feedback": "",
+        }

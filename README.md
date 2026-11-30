@@ -2,14 +2,16 @@
 
 Agentic QA is a Python-based, human-in-the-loop test-case generation workflow. It uses LangGraph to coordinate document loading, requirement analysis, structured test-case generation, automated evaluation, reviewer feedback, and approval-based persistence.
 
-The current example processes a login user story for OrangeHRM and produces an approved test case in JSON format.
+The current example processes a login user story for OrangeHRM and can produce approved test cases in JSON format.
 
 ## Features
 
 - Loads user stories and requirement documents from text files.
 - Uses an OpenAI-compatible chat model to analyze requirements.
 - Generates schema-validated manual test cases with Pydantic.
-- Evaluates generated output with DeepEval answer-relevancy and faithfulness metrics.
+- Checks generated test cases against numbered acceptance criteria.
+- Evaluates generated output with DeepEval answer-relevancy, faithfulness, and test-case quality metrics.
+- Regenerates test cases when coverage or the quality gate fails, up to the configured attempt limit.
 - Pauses for human review using LangGraph interrupts.
 - Supports three review decisions:
   - `approve`: save the generated test case.
@@ -35,7 +37,13 @@ analyze_requirements
 generate_test_cases
   |
   v
+trace_test_cases
+  |--------- uncovered criteria --> generate_test_cases
+  |--------- all criteria covered
+  v
 validate_test_cases
+  |--------- quality failure -----> generate_test_cases
+  |--------- quality passes
   |
   v
 human_review
@@ -57,21 +65,26 @@ human_review
 
 3. **Generate test cases**
    - Uses structured output with the `TestCases` Pydantic schema.
-   - Currently instructs the model to generate exactly one test case for the highest-priority scenario.
+   - Instructs the model to generate one or more test cases covering every acceptance criterion.
    - Leaves `actual_result` blank for execution-time completion.
-   - Uses reviewer feedback when regenerating after an `edit` decision.
+   - Uses traceability, quality-evaluation, or reviewer feedback when regenerating.
 
-4. **Validate test cases**
+4. **Check acceptance-criterion coverage**
+   - Extracts numbered acceptance criteria such as `AC1` and `AC2`.
+   - Maps each criterion to the test cases that declare it in `covered_criteria`.
+   - Regenerates test cases when criteria are uncovered or unknown criterion IDs are used. If the attempt limit is reached, the workflow ends without approval.
+
+5. **Evaluate test cases**
    - Builds a DeepEval `LLMTestCase` using the original story, generated output, and requirement analysis.
-   - Calculates answer relevancy and faithfulness scores.
-   - Uses a threshold of `0.7` for both metrics.
+   - Calculates answer relevancy and faithfulness scores and reasons, plus a GEval test-case quality score.
+   - Uses a threshold of `0.7` for all three metrics. The quality metric gates progression to human review; a failed quality check triggers regeneration until the attempt limit is reached.
    - Stores scores, reasons, and pass/fail flags in the graph state.
 
-5. **Human review**
+6. **Human review**
    - Interrupts execution and waits for a decision.
    - The CLI accepts `approve`, `edit`, or `reject`.
 
-6. **Save approved output**
+7. **Save approved output**
    - Validates that the generated value is valid JSON.
    - Creates the output directory if necessary.
    - Writes the approved JSON to the configured output path.
@@ -99,7 +112,7 @@ human_review
 │   │   └── test_case.py         # Pydantic test-case models
 │   ├── testcases/
 │   │   └── TC001.txt             # Example requirement document
-│   ├── tests/                    # Test placeholders
+│   ├── tests/                    # Unit and workflow tests
 │   ├── main.py                   # CLI entry point
 │   ├── output/
 │   │   └── test_cases.json       # Example generated output
@@ -161,10 +174,10 @@ MAX_ATTEMPTS=3
 `agent_1_testcase_generator/config/settings.py` loads this file and exposes:
 
 - `LLM_MODEL`: model name passed to `ChatOpenAI`; defaults to `gpt-6-luna` when unset.
-- `MAX_ATTEMPTS`: configured maximum-attempt value; defaults to `3`.
+- `MAX_ATTEMPTS`: maximum number of test-case generation attempts, including retries for missing acceptance-criterion coverage or a failed quality evaluation; defaults to `3`.
 - `get_llm()`: creates the configured `ChatOpenAI` client.
 
-The generation node currently displays attempts using a hard-coded `/3` in its console message. If `MAX_ATTEMPTS` is changed, update that behavior before relying on it as an enforcement limit.
+When the attempt limit is reached with incomplete traceability or a failed quality check, the workflow ends without saving an approved result.
 
 ## Running the example
 
@@ -228,7 +241,8 @@ Generated output follows the Pydantic models in `agent_1_testcase_generator/sche
         "Click the Login button"
       ],
       "expected_result": "The user is redirected to the dashboard.",
-      "actual_result": ""
+      "actual_result": "",
+      "covered_criteria": ["AC1", "AC2", "AC3"]
     }
   ]
 }
@@ -244,6 +258,7 @@ Each `TestCase` contains:
 | `steps` | `array[string]` | Ordered manual execution steps. |
 | `expected_result` | `string` | Expected behavior after execution. |
 | `actual_result` | `string` | Blank until the test is executed. |
+| `covered_criteria` | `array[string]` | Numbered acceptance-criterion IDs covered by this test case, such as `AC1`. |
 
 ## Using the graph programmatically
 
@@ -277,7 +292,7 @@ Use `decision="edit"` with feedback to regenerate, or `decision="reject"` to ter
 
 ## Testing
 
-The repository contains `pytest` test files under `agent_1_testcase_generator/tests/`. They currently contain placeholder test classes and do not yet provide functional coverage for the workflow nodes.
+The repository contains unit and workflow tests under `agent_1_testcase_generator/tests/`, covering schemas, generation, evaluation, traceability, persistence, review decisions, and graph routing. Tests use fakes for provider-dependent behavior, so the suite does not require live LLM or DeepEval calls.
 
 Run the available test collection with:
 

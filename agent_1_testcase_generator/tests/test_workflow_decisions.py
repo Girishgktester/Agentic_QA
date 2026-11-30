@@ -16,6 +16,7 @@ def build_test_workflow(monkeypatch):
         "load_document",
         "analyze_requirements",
         "generate_test_cases",
+        "trace_test_cases",
         "validate_test_cases",
     ):
         monkeypatch.setattr(
@@ -50,6 +51,7 @@ class TestWorkflowDecisions:
             "load_document",
             "analyze_requirements",
             "generate_test_cases",
+            "trace_test_cases",
             "validate_test_cases",
         ]
 
@@ -62,6 +64,7 @@ class TestWorkflowDecisions:
             "load_document",
             "analyze_requirements",
             "generate_test_cases",
+            "trace_test_cases",
             "validate_test_cases",
             "save_test_cases",
         ]
@@ -97,6 +100,7 @@ class TestWorkflowDecisions:
             "load_document",
             "analyze_requirements",
             "generate_test_cases",
+            "trace_test_cases",
             "validate_test_cases",
         ]
         assert "__interrupt__" not in result
@@ -134,8 +138,10 @@ class TestWorkflowDecisions:
             "load_document",
             "analyze_requirements",
             "generate_test_cases",
+            "trace_test_cases",
             "validate_test_cases",
             "generate_test_cases",
+            "trace_test_cases",
             "validate_test_cases",
         ]
         assert recorder.feedbacks == ["", "Add invalid login coverage"]
@@ -164,3 +170,51 @@ class TestWorkflowDecisions:
 
         assert "__interrupt__" not in result
         assert result["decision"] == "rejected"
+
+    def test_different_thread_ids_keep_checkpointed_state_separate(
+        self,
+        monkeypatch,
+        tmp_path,
+    ):
+        graph, _ = build_test_workflow(monkeypatch)
+        first_config = {"configurable": {"thread_id": "workflow-one"}}
+        second_config = {"configurable": {"thread_id": "workflow-two"}}
+        first_output = tmp_path / "first_test_cases.json"
+        second_output = tmp_path / "second_test_cases.json"
+
+        first_paused = graph.invoke(
+            {
+                "input_file": str(tmp_path / "first_requirements.txt"),
+                "output_file": str(first_output),
+            },
+            config=first_config,
+        )
+        second_paused = graph.invoke(
+            {
+                "input_file": str(tmp_path / "second_requirements.txt"),
+                "output_file": str(second_output),
+            },
+            config=second_config,
+        )
+
+        assert "__interrupt__" in first_paused
+        assert "__interrupt__" in second_paused
+        assert graph.get_state(first_config).values["output_file"] == str(
+            first_output
+        )
+        assert graph.get_state(second_config).values["output_file"] == str(
+            second_output
+        )
+
+        first_result = graph.invoke(
+            Command(resume={"decision": "approved", "feedback": ""}),
+            config=first_config,
+        )
+
+        assert first_result["decision"] == "approved"
+        assert first_result["output_file"] == str(first_output)
+        assert first_output.exists()
+        assert not second_output.exists()
+        assert graph.get_state(second_config).values["output_file"] == str(
+            second_output
+        )

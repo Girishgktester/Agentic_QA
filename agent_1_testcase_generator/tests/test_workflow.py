@@ -15,6 +15,7 @@ class TestAgentWorkflow:
             "load_document",
             "analyze_requirements",
             "generate_test_cases",
+            "trace_test_cases",
             "validate_test_cases",
             "human_review",
             "save_test_cases",
@@ -36,12 +37,47 @@ class TestAgentWorkflow:
             ("__start__", "load_document"),
             ("load_document", "analyze_requirements"),
             ("analyze_requirements", "generate_test_cases"),
-            ("generate_test_cases", "validate_test_cases"),
-            ("validate_test_cases", "human_review"),
+            ("generate_test_cases", "trace_test_cases"),
             ("save_test_cases", "__end__"),
         }
 
         assert expected_edges.issubset(actual_edges)
+
+    def test_graph_routes_traceability_to_validation(self):
+        graph = build_graph()
+
+        conditional_targets = {
+            edge.target
+            for edge in graph.get_graph().edges
+            if edge.source == "trace_test_cases" and edge.conditional
+        }
+
+        assert "validate_test_cases" in conditional_targets
+        assert "generate_test_cases" in conditional_targets
+        assert "__end__" in conditional_targets
+
+    def test_graph_routes_failed_quality_back_to_generation(self):
+        graph = build_graph()
+
+        conditional_targets = {
+            edge.target
+            for edge in graph.get_graph().edges
+            if edge.source == "validate_test_cases" and edge.conditional
+        }
+
+        assert "generate_test_cases" in conditional_targets
+
+    def test_graph_routes_passing_quality_to_review(self):
+        graph = build_graph()
+
+        conditional_targets = {
+            edge.target
+            for edge in graph.get_graph().edges
+            if edge.source == "validate_test_cases" and edge.conditional
+        }
+
+        assert "human_review" in conditional_targets
+        assert "__end__" in conditional_targets
 
     @pytest.mark.parametrize(
         ("decision", "expected_destination"),

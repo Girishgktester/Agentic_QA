@@ -25,6 +25,16 @@ class WorkflowNodeRecorder:
             "attempts": 1,
         }
 
+    def trace_test_cases(self, state):
+        self.calls.append("trace_test_cases")
+        return {
+            "acceptance_criteria": {},
+            "criterion_coverage": {},
+            "uncovered_criteria": [],
+            "traceability_reason": "No numbered acceptance criteria were found.",
+            "traceability_pass": True,
+        }
+
     def validate_test_cases(self, state):
         self.calls.append("validate_test_cases")
         return {
@@ -34,6 +44,9 @@ class WorkflowNodeRecorder:
             "faithfulness_score": 1.0,
             "faithfulness_reason": "Faithful",
             "faithfulness_pass": True,
+            "quality_score": 1.0,
+            "quality_reason": "High quality",
+            "quality_pass": True,
         }
 
     def save_test_cases(self, state):

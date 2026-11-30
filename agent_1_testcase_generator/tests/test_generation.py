@@ -1,6 +1,7 @@
 import json
 
 import pytest
+from pydantic import ValidationError
 
 from agent_1_testcase_generator.nodes.generation import generate_test_cases
 from agent_1_testcase_generator.tests.fakes.generation_llm import FakeGenerationLLM
@@ -75,6 +76,38 @@ class TestGenerationNode:
 
         assert result["attempts"] == 3
 
+    def test_generate_test_cases_uses_quality_feedback(self, monkeypatch):
+        fake_llm = FakeGenerationLLM()
+
+        monkeypatch.setattr(
+            "agent_1_testcase_generator.nodes.generation.get_llm",
+            lambda: fake_llm,
+        )
+
+        generate_test_cases(
+            {
+                "analysis": "User should be able to login.",
+                "quality_pass": False,
+                "quality_reason": "The expected result is not verifiable.",
+            }
+        )
+
+        assert "The expected result is not verifiable." in fake_llm.prompt
+
+    def test_generate_test_cases_stops_at_max_attempts(self, monkeypatch):
+        monkeypatch.setattr(
+            "agent_1_testcase_generator.nodes.generation.MAX_ATTEMPTS",
+            3,
+        )
+
+        with pytest.raises(RuntimeError, match="Maximum generation attempts"):
+            generate_test_cases(
+                {
+                    "analysis": "Login requirements",
+                    "attempts": 3,
+                }
+            )
+
     def test_generate_test_cases_missing_analysis(self):
         with pytest.raises(KeyError):
             generate_test_cases({})
@@ -87,10 +120,8 @@ class TestGenerationNode:
             lambda: fake_llm,
         )
 
-        result = generate_test_cases({"analysis": "Login requirements"})
-
-        with pytest.raises(json.JSONDecodeError):
-            json.loads(result["test_cases"])
+        with pytest.raises(ValidationError):
+            generate_test_cases({"analysis": "Login requirements"})
 
     def test_generate_test_cases_llm_failure(self, monkeypatch):
         monkeypatch.setattr(

@@ -12,6 +12,7 @@ class FakeGenerationResponse:
                     steps=["Open login page", "Enter valid credentials"],
                     expected_result="Dashboard is displayed",
                     actual_result="",
+                    covered_criteria=["AC1"],
                 )
             ]
         ).model_dump_json(indent=indent)

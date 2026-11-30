@@ -1,20 +1,94 @@
 {
   "test_cases": [
     {
-      "test_case_id": "TC001",
-      "title": "Valid Login Test",
+      "test_case_id": "TC1",
+      "title": "Enter a username on the login page",
       "test_data": {
-        "username": "validUser",
-        "password": "validPassword123"
+        "URL": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+        "Username": "Admin"
       },
       "steps": [
-        "Navigate to the login page",
-        "Enter a valid username in the username input field",
-        "Enter a valid password in the password input field",
-        "Click the Login button"
+        "Open the login page URL.",
+        "Enter Admin in the Username field."
       ],
-      "expected_result": "User should be redirected to the dashboard after successful login.",
-      "actual_result": ""
+      "expected_result": "The Username field accepts and displays the entered username.",
+      "actual_result": "",
+      "covered_criteria": [
+        "AC1"
+      ]
+    },
+    {
+      "test_case_id": "TC2",
+      "title": "Enter a password on the login page",
+      "test_data": {
+        "URL": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+        "Password": "admin123"
+      },
+      "steps": [
+        "Open the login page URL.",
+        "Enter admin123 in the Password field."
+      ],
+      "expected_result": "The Password field accepts the entered password.",
+      "actual_result": "",
+      "covered_criteria": [
+        "AC2"
+      ]
+    },
+    {
+      "test_case_id": "TC3",
+      "title": "Sign in with valid credentials",
+      "test_data": {
+        "URL": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+        "Username": "Admin",
+        "Password": "admin123"
+      },
+      "steps": [
+        "Open the login page URL.",
+        "Enter Admin in the Username field.",
+        "Enter admin123 in the Password field.",
+        "Select Login."
+      ],
+      "expected_result": "The application navigates to the dashboard.",
+      "actual_result": "",
+      "covered_criteria": [
+        "AC3"
+      ]
+    },
+    {
+      "test_case_id": "TC4",
+      "title": "Submit invalid credentials",
+      "test_data": {
+        "URL": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+        "Username": "InvalidUser",
+        "Password": "InvalidPassword"
+      },
+      "steps": [
+        "Open the login page URL.",
+        "Enter InvalidUser in the Username field.",
+        "Enter InvalidPassword in the Password field.",
+        "Select Login."
+      ],
+      "expected_result": "The login page displays an error message.",
+      "actual_result": "",
+      "covered_criteria": [
+        "AC4"
+      ]
+    },
+    {
+      "test_case_id": "TC5",
+      "title": "Navigate to password reset page",
+      "test_data": {
+        "URL": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
+      },
+      "steps": [
+        "Open the login page URL.",
+        "Select the Forgot Password link."
+      ],
+      "expected_result": "The application navigates to the password reset page.",
+      "actual_result": "",
+      "covered_criteria": [
+        "AC5"
+      ]
     }
   ]
 }

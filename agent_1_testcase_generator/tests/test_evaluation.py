@@ -6,6 +6,11 @@ from agent_1_testcase_generator.nodes.evaluation import validate_test_cases
 
 class TestEvaluationNode:
     def test_validate_test_cases_returns_metric_results(self, monkeypatch):
+        monkeypatch.setattr(
+            "agent_1_testcase_generator.nodes.evaluation.CONFIDENT_AI_OFFICIAL",
+            False,
+        )
+
         fake_test_case = object()
         fake_llm_test_case = Mock(return_value=fake_test_case)
         fake_relevancy = SimpleNamespace(

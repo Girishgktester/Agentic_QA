@@ -1,8 +1,19 @@
+import sys
+from pathlib import Path
+
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from deepeval import evaluate
+from deepeval.evaluate import AsyncConfig, DisplayConfig
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
-from config.settings import MODEL_NAME
-from graph.state import TestState
+from agent_1_testcase_generator.config.settings import (
+    CONFIDENT_AI_OFFICIAL,
+    MODEL_NAME,
+)
+from agent_1_testcase_generator.graph.state import TestState
 
 
 QUALITY_CRITERIA = (
@@ -35,18 +46,50 @@ def validate_test_cases(state: TestState) -> dict:
         async_mode=False,
     )
 
-    relevancy.measure(test_case)
-    faithfulness.measure(test_case)
-    quality.measure(test_case)
+    if CONFIDENT_AI_OFFICIAL:
+        result = evaluate(
+            test_cases=[test_case],
+            metrics=[relevancy, faithfulness, quality],
+            identifier="agent-1-test-case-generation",
+            official=True,
+            async_config=AsyncConfig(run_async=False),
+            display_config=DisplayConfig(
+                show_indicator=False,
+                print_results=False,
+                inspect_after_run=False,
+            ),
+        )
+        metric_results = result.test_results[0].metrics_data
+        relevancy_result, faithfulness_result, quality_result = metric_results
+    else:
+        relevancy.measure(test_case)
+        faithfulness.measure(test_case)
+        quality.measure(test_case)
+        relevancy_result = relevancy
+        faithfulness_result = faithfulness
+        quality_result = quality
+
+    print("\nDeepEval validation results:")
+    for metric_name, metric_result in (
+        ("Answer Relevancy", relevancy_result),
+        ("Faithfulness", faithfulness_result),
+        ("Test Case Quality", quality_result),
+    ):
+        status = "PASS" if metric_result.success else "FAIL"
+        print(
+            f"{metric_name} using {MODEL_NAME}: "
+            f"score={metric_result.score:.3f}, status={status}"
+        )
+        print(f"Reason: {metric_result.reason}")
 
     return {
-        "relevancy_score": relevancy.score,
-        "relevancy_reason": relevancy.reason,
-        "relevancy_pass": relevancy.success,
-        "faithfulness_score": faithfulness.score,
-        "faithfulness_reason": faithfulness.reason,
-        "faithfulness_pass": faithfulness.success,
-        "quality_score": quality.score,
-        "quality_reason": quality.reason,
-        "quality_pass": quality.success,
+        "relevancy_score": relevancy_result.score,
+        "relevancy_reason": relevancy_result.reason,
+        "relevancy_pass": relevancy_result.success,
+        "faithfulness_score": faithfulness_result.score,
+        "faithfulness_reason": faithfulness_result.reason,
+        "faithfulness_pass": faithfulness_result.success,
+        "quality_score": quality_result.score,
+        "quality_reason": quality_result.reason,
+        "quality_pass": quality_result.success,
     }

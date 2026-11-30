@@ -1,4 +1,21 @@
+from config.settings import MAX_ATTEMPTS
 from .state import TestState
+
+
+def route_after_traceability(state: TestState) -> str:
+    if state["traceability_pass"]:
+        return "validate_test_cases"
+    if state.get("attempts", 0) >= MAX_ATTEMPTS:
+        return "rejected"
+    return "generate_test_cases"
+
+
+def route_after_evaluation(state: TestState) -> str:
+    if state["quality_pass"]:
+        return "human_review"
+    if state.get("attempts", 0) >= MAX_ATTEMPTS:
+        return "rejected"
+    return "generate_test_cases"
 
 
 def route_after_review(state: TestState) -> str:
@@ -6,7 +23,11 @@ def route_after_review(state: TestState) -> str:
 
     if decision == "approve":
         return "approved"
-    if decision in {"approved", "edit", "rejected"}:
+    if decision == "edit":
+        if state.get("attempts", 0) >= MAX_ATTEMPTS:
+            return "rejected"
+        return "edit"
+    if decision in {"approved", "rejected"}:
         return decision
     if decision == "reject":
         return "rejected"

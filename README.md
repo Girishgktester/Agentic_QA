@@ -161,15 +161,15 @@ python -m pip install -r agent_1_testcase_generator/requirements.txt
 
 ## Configuration
 
-Create `agent_1_testcase_generator/.env` locally. Do not commit this file or place API keys in source code.
+Copy `agent_1_testcase_generator/.env.example` to `agent_1_testcase_generator/.env`, then replace the placeholder with your own API key. The `.env` file is ignored by Git; do not commit it or place API keys in source code.
 
-Example configuration:
+For example, in Windows PowerShell from the repository root:
 
-```dotenv
-OPENAI_API_KEY=your-api-key
-LLM_MODEL=gpt-4o-mini
-MAX_ATTEMPTS=3
+```powershell
+Copy-Item agent_1_testcase_generator\.env.example agent_1_testcase_generator\.env
 ```
+
+Edit the copied file and set `OPENAI_API_KEY` to a key for an account that can access the selected model. `LLM_MODEL` and `MAX_ATTEMPTS` can be adjusted as needed.
 
 `agent_1_testcase_generator/config/settings.py` loads this file and exposes:
 

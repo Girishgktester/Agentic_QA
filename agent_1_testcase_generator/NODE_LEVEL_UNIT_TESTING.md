@@ -31,7 +31,7 @@ agent_1_testcase_generator/
 └── requirements.txt
 ```
 
-Root-level `config`, `graph`, `nodes`, `prompts`, and `schemas` packages are compatibility wrappers that re-export Agent 1 modules.
+Agent 1 is a self-contained Python package. Import its modules through the `agent_1_testcase_generator` package when running commands from the repository root.
 
 Existing test files contain only empty placeholder classes. No functional tests, fixtures, or mocks currently exist.
 
@@ -100,7 +100,7 @@ Complete implementation:
 ```python
 from pathlib import Path
 
-from graph.state import TestState
+from agent_1_testcase_generator.graph.state import TestState
 
 
 def load_document(state: TestState) -> dict:
@@ -134,8 +134,8 @@ def analyze_requirements(state: TestState) -> dict:
 Complete implementation:
 
 ```python
-from config.settings import get_llm
-from graph.state import TestState
+from agent_1_testcase_generator.config.settings import get_llm
+from agent_1_testcase_generator.graph.state import TestState
 
 
 def analyze_requirements(state: TestState) -> dict:
@@ -187,9 +187,9 @@ def generate_test_cases(state: TestState) -> dict:
 Complete implementation:
 
 ```python
-from config.settings import get_llm
-from graph.state import TestState
-from schemas.test_case import TestCases
+from agent_1_testcase_generator.config.settings import get_llm
+from agent_1_testcase_generator.graph.state import TestState
+from agent_1_testcase_generator.schemas.test_case import TestCases
 
 
 def generate_test_cases(state: TestState) -> dict:
@@ -283,8 +283,8 @@ Complete implementation:
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric
 from deepeval.test_case import LLMTestCase
 
-from config.settings import MODEL_NAME
-from graph.state import TestState
+from agent_1_testcase_generator.config.settings import MODEL_NAME
+from agent_1_testcase_generator.graph.state import TestState
 
 
 def validate_test_cases(state: TestState) -> dict:
@@ -375,7 +375,7 @@ Complete implementation:
 ```python
 from langgraph.types import interrupt
 
-from graph.state import TestState
+from agent_1_testcase_generator.graph.state import TestState
 
 
 def human_review(_: TestState) -> dict:
@@ -434,7 +434,7 @@ Complete implementation:
 import json
 from pathlib import Path
 
-from graph.state import TestState
+from agent_1_testcase_generator.graph.state import TestState
 
 
 def save_test_cases(state: TestState) -> dict:

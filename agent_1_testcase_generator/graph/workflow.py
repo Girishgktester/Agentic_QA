@@ -1,10 +1,9 @@
-from .state import TestState
+from graph.state import TestState
 
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
-from graph.state import TestState
 from graph.decisions import route, route_after_evaluation, route_after_traceability
 from nodes.document import load_document
 from nodes.analysis import analyze_requirements

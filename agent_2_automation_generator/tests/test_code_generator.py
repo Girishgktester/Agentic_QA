@@ -1,6 +1,6 @@
 from unittest.mock import Mock
 
-from agent_2_automation_generator.nodes.code_generator import (
+from nodes.code_generator import (
     generate_autopmated_tests,
 )
 
@@ -11,7 +11,7 @@ def test_generate_automated_tests_uses_configured_llm(monkeypatch):
     llm = Mock()
     llm.invoke.return_value.content = "```typescript\nconst result = true;\n```"
     monkeypatch.setattr(
-        "agent_2_automation_generator.nodes.code_generator.get_llm",
+        "nodes.code_generator.get_llm",
         lambda: llm,
     )
 

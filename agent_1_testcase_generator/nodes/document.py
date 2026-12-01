@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from ..graph.state import TestState
+from graph.state import TestState
 
 
 def load_document(state: TestState) -> dict:

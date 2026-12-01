@@ -1,9 +1,9 @@
 from unittest.mock import MagicMock
 
-from agent_2_automation_generator.nodes import code_fixer
+from nodes import code_fixer
 
 
-def test_fix_test(monkeypatch):
+def test_fix_test_uses_review_feedback(monkeypatch, capsys):
     fake_llm = MagicMock()
     fake_llm.invoke.return_value.content = (
         "```typescript\n"
@@ -22,7 +22,8 @@ def test_fix_test(monkeypatch):
         ],
         "page_snapshot": "Page title: Login",
         "test_code": "old test code",
-        "run_result": "Locator not found",
+        "run_result": "1 test passed",
+        "feedback": "Add a hard wait before the homepage is displayed",
         "automation_attempts": 1,
     }
 
@@ -37,4 +38,9 @@ def test_fix_test(monkeypatch):
     assert "TC001" in prompt
     assert "Page title: Login" in prompt
     assert "old test code" in prompt
-    assert "Locator not found" in prompt
+    assert "Add a hard wait before the homepage is displayed" in prompt
+    assert "1 test passed" in prompt
+    assert "Use the exact accessible names shown in the latest page snapshot" in prompt
+    assert "change the locator to Submit" in prompt
+    assert "Keep the exact name from the test case so the test keeps failing" not in prompt
+    assert "Asking AI to revise the test using your review feedback" in capsys.readouterr().out

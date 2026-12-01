@@ -1,4 +1,4 @@
-from agent_2_automation_generator.nodes.code_saver import save_test_automated_tests
+from nodes.code_saver import save_test_automated_tests
 
 
 def test_save_test_automated_tests(tmp_path):

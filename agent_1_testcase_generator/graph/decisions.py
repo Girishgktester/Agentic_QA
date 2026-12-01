@@ -1,5 +1,5 @@
-from ..config.settings import MAX_ATTEMPTS
-from .state import TestState
+from config.settings import MAX_ATTEMPTS
+from graph.state import TestState
 
 
 def route_after_traceability(state: TestState) -> str:

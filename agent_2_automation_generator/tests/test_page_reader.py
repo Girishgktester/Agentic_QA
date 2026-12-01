@@ -1,7 +1,6 @@
 from unittest.mock import MagicMock
 
-from agent_2_automation_generator.nodes.page_reader import read_page
-# from agent_2_automation_generator.nodes.page_reader import read_page
+from nodes.page_reader import read_page
 
 
 def test_read_page(monkeypatch):
@@ -25,7 +24,7 @@ def test_read_page(monkeypatch):
     mock_sync_playwright.return_value.__enter__.return_value = mock_playwright
 
     monkeypatch.setattr(
-        "agent_2_automation_generator.nodes.page_reader.sync_playwright",
+        "nodes.page_reader.sync_playwright",
         mock_sync_playwright
     )
 

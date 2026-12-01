@@ -1,33 +1,36 @@
 from unittest.mock import MagicMock
 
-from agent_2_automation_generator.nodes.automation_executor import run_test
+from nodes.automation_executor import run_test
 
 
-def test_run_test_passed(monkeypatch, tmp_path):
-
-    mock_result = MagicMock()
-    mock_result.returncode = 0
-    mock_result.stdout = "1 passed"
-    mock_result.stderr = ""
+def test_run_test_passed(monkeypatch, tmp_path, capsys):
+    mock_process = MagicMock()
+    mock_process.stdout = iter(["Running 1 test\n", "1 passed\n"])
+    mock_process.wait.return_value = 0
 
     mock_subprocess = MagicMock()
-    mock_subprocess.run.return_value = mock_result
+    mock_subprocess.PIPE = object()
+    mock_subprocess.STDOUT = object()
+    mock_subprocess.Popen.return_value = mock_process
 
     monkeypatch.setattr(
-        "agent_2_automation_generator.nodes.automation_executor.subprocess",
+        "nodes.automation_executor.subprocess",
         mock_subprocess
     )
 
     monkeypatch.setattr(
-        "agent_2_automation_generator.nodes.automation_executor.glob.glob",
+        "nodes.automation_executor.glob.glob",
         lambda *args, **kwargs: []
     )
 
-    test_file = tmp_path / "test_login.spec.ts"
+    project_path = tmp_path / "playwright-project"
+    test_file = project_path / "tests" / "test_login.spec.ts"
+    test_file.parent.mkdir(parents=True)
     test_file.write_text("test code")
 
     state = {
         "automated_output_file": str(test_file),
+        "playwright_project_path": str(project_path),
         "automation_attempts": 1
     }
 
@@ -35,12 +38,15 @@ def test_run_test_passed(monkeypatch, tmp_path):
 
     assert result["passed"] is True
     assert "1 passed" in result["run_result"]
+    assert "Running 1 test" in capsys.readouterr().out
 
-    mock_subprocess.run.assert_called_once()
+    mock_subprocess.Popen.assert_called_once()
 
-    command = mock_subprocess.run.call_args[0][0]
+    command = mock_subprocess.Popen.call_args[0][0]
 
     assert "playwright" in command
     assert "test" in command
     assert "--headed" in command
     assert "--reporter=list" in command
+    assert command[3] == "tests/test_login.spec.ts"
+    assert mock_subprocess.Popen.call_args.kwargs["cwd"] == project_path.resolve()

@@ -1,6 +1,6 @@
 import json
 
-from agent_2_automation_generator.nodes.input_loader import load_test_cases
+from nodes.input_loader import load_test_cases
 
 
 def test_load_valid_test_cases(tmp_path):

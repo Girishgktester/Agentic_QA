@@ -18,6 +18,7 @@ class Agent2State(TypedDict, total=False):
     # Code generation
     test_code: str
     generated_test_path: str
+    automated_output_file: str
 
     # Execution
     run_result: Dict[str, Any]

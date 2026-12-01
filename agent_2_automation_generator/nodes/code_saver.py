@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from ..graph.state import Agent2State
+from graph.state import Agent2State
 
 
 def save_test_automated_tests(state: Agent2State) -> Agent2State:

@@ -1,6 +1,6 @@
 from typing import Literal
 
-from .state import Agent2State
+from graph.state import Agent2State
 
 
 def route_test_result(state: Agent2State) -> Literal["finished", "fix"]:

@@ -1,6 +1,6 @@
 from typing import TypedDict
 
-from ..schemas.test_case import TestCase
+from schemas.test_case import TestCase
 
 
 class Agent2State(TypedDict, total=False):

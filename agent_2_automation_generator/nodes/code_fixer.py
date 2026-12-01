@@ -1,7 +1,7 @@
 
-from ..graph.state import Agent2State
-from ..nodes.code_generator import clean_code
-from ..config.settings import get_llm
+from graph.state import Agent2State
+from nodes.code_generator import clean_code
+from config.settings import get_llm
 
 def fix_test(state: Agent2State) -> Agent2State:
     print("Asking AI to fix the test using the error message...")

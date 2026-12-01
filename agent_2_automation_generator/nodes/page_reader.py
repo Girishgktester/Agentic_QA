@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 
-from ..graph.state import Agent2State
+from graph.state import Agent2State
 
 
 def read_page(state: Agent2State) -> Agent2State:

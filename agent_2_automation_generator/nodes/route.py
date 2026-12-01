@@ -1,1 +1,1 @@
-from ..graph.routing import route_test_result
+from graph.routing import route_test_result

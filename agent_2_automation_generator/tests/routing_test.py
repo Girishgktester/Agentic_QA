@@ -1,4 +1,4 @@
-from agent_2_automation_generator.graph.routing import route_test_result
+from graph.routing import route_test_result
 
 
 def test_route_to_finished_when_test_passes():

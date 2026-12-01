@@ -2,7 +2,7 @@ import os
 import subprocess
 import glob
 
-from ..graph.state import Agent2State
+from graph.state import Agent2State
 
 
 def run_test(state: Agent2State) -> Agent2State:

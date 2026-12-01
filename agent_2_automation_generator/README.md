@@ -20,20 +20,26 @@ agent_2_automation_generator/
 │   └── routing.py
 ├── nodes/
 │   ├── input_loader.py
-│   ├── test_case_analyzer.py
+│   ├── page_reader.py
 │   ├── code_generator.py
 │   ├── code_validator.py
+│   ├── code_saver.py
+│   ├── human_review.py
 │   ├── automation_executor.py
 │   ├── result_analyzer.py
-│   └── human_review.py
+│   └── code_fixer.py
 ├── prompts/
 │   ├── automation_generation.txt
-│   └── result_analysis.txt
+│   └── code_fixing.txt
 ├── schemas/
+│   ├── test_case.py
 │   ├── automation.py
 │   └── execution.py
+├── utils/
+│   └── code_cleaner.py
 ├── tests/
 │   ├── test_input_loader.py
+│   ├── test_page_reader.py
 │   ├── test_code_generator.py
 │   ├── test_code_validator.py
 │   └── test_executor.py

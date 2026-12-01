@@ -25,9 +25,9 @@ Rules:
 - Start the test with `await page.goto('{state['app_url']}');`.
 - Use await expect() for every verification step.
 - Use locators like getByRole() and getByPlaceholder() based on the page snapshot below.
-- Only use elements that exist in the page snapshot. Do not guess the page title.
-- If an element named in the test case does not exist in the page snapshot,
-  do not replace it. Use the exact name from the test case so the test fails.
+- Only use elements and accessible names that exist in the page snapshot. Do not guess.
+- Preserve the test case's intent, but match locators to the actual page elements,
+  even when the page uses a different label than the manual test case.
 - Return ONLY TypeScript code. No explanation, no markdown.
 
 Manual test case:

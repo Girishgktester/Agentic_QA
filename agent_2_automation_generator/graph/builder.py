@@ -10,10 +10,10 @@ from nodes.automation_executor import run_test
 from nodes.code_fixer import fix_test
 from nodes.human_review import human_review
 
-from graph.routing import route_test_result
+from graph.routing import route_human_review, route_input, route_test_result
 
 
-def build_graph():
+def build_graph(checkpointer=None):
 
     builder = StateGraph(Agent2State)
 
@@ -28,7 +28,14 @@ def build_graph():
 
     # Define workflow
     builder.add_edge(START, "load_test_cases")
-    builder.add_edge("load_test_cases", "read_page")
+    builder.add_conditional_edges(
+        "load_test_cases",
+        route_input,
+        {
+            "continue": "read_page",
+            "failed": END,
+        },
+    )
     builder.add_edge("read_page", "generate_autopmated_tests")
     builder.add_edge("generate_autopmated_tests", "save_test_automated_tests")
     builder.add_edge("save_test_automated_tests", "run_test")
@@ -47,6 +54,13 @@ def build_graph():
     builder.add_edge("fix_test", "save_test_automated_tests")
 
     # Human review
-    builder.add_edge("human_review", END)
+    builder.add_conditional_edges(
+        "human_review",
+        route_human_review,
+        {
+            "finished": END,
+            "edit": "fix_test",
+        },
+    )
 
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)

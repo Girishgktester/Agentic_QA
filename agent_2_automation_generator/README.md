@@ -2,7 +2,7 @@
 
 Agent 2 will generate automation code from test cases approved by Agent 1. It will consume Agent 1's approved test-case output and keep its generated artifacts separate.
 
-No implementation is included yet.
+The input loader and test-case schema are implemented; the other Python and prompt files are placeholders.
 
 ## Structure
 
@@ -11,6 +11,7 @@ agent_2_automation_generator/
 ├── README.md
 ├── requirements.txt
 ├── .env
+├── pytest.ini
 ├── config/
 │   ├── settings.py
 │   └── llm_config.py
@@ -48,4 +49,16 @@ agent_2_automation_generator/
     └── execution_reports/
 ```
 
-All implementation and prompt files are placeholders. Keep local credentials in `.env`; do not commit it.
+The remaining Python and prompt files are placeholders. Keep local credentials in `.env`; do not commit it.
+
+Run the Agent 2 tests from the repository root with:
+
+```powershell
+python -m pytest agent_2_automation_generator/tests
+```
+
+Or, from this directory, run:
+
+```powershell
+python -m pytest
+```

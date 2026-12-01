@@ -8,3 +8,5 @@ node_modules/
 .coverage
 playwright-project/test-results/
 playwright-project/playwright-report/
+agent_2_automation_generator/playwright-project/test-results/
+agent_2_automation_generator/playwright-project/playwright-report/

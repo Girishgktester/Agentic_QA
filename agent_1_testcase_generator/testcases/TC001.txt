@@ -12,6 +12,6 @@
 5. Forgot Password link should navigate to the password reset page.
 
 **Test Credentials:**
-- Username: `Admin`
-- Password: `admin123`
- - app url : https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+- Username: `student`
+- Password: `Password123`
+ - app url : https://practicetestautomation.com/practice-test-login/

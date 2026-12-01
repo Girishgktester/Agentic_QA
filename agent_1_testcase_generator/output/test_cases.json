@@ -4,8 +4,8 @@
       "test_case_id": "TC001",
       "title": "Valid Login Test",
       "test_data": {
-        "username": "validUser",
-        "password": "validPassword123"
+        "username": "student",
+        "password": "Password123"
       },
       "steps": [
         "Navigate to the login page",

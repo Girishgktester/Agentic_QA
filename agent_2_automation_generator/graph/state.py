@@ -19,6 +19,8 @@ class Agent2State(TypedDict, total=False):
     # Code generation
     test_code: str
     automated_output_file: str
+    deepeval_results: dict
+    deepeval_error: str
 
     # Execution
     run_result: str

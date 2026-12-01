@@ -6,7 +6,7 @@ from langgraph.types import Command
 
 def main():
     repo_root = Path(__file__).resolve().parents[1]
-    playwright_project = repo_root / "playwright-project"
+    playwright_project = Path(__file__).resolve().parent / "playwright-project"
 
     graph = build_graph(checkpointer=MemorySaver())
     config = {"configurable": {"thread_id": "playwright-automation-review"}}
@@ -18,14 +18,14 @@ def main():
         "automated_output_file": str(playwright_project / "tests" / "generated.spec.ts"),
         "automation_attempts": 0,
     }
-    result = graph.invoke(initial_state, config=config)
+    graph.invoke(initial_state, config=config)
     while graph.get_state(config).next:
         decision = input("Enter approve, edit, or reject: ").strip().lower()
         while decision not in {"approve", "edit", "reject"}:
             decision = input("Please enter approve, edit, or reject: ").strip().lower()
 
         feedback = input("Enter requested changes: ").strip() if decision == "edit" else ""
-        result = graph.invoke(
+        graph.invoke(
             Command(resume={"decision": decision, "feedback": feedback}),
             config=config,
         )

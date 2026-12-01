@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 .deepeval/
 .commandcode/
+node_modules/
+.coverage
+playwright-project/test-results/
+playwright-project/playwright-report/

@@ -1,8 +1,8 @@
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
-from config.settings import MODEL_NAME
-from graph.state import TestState
+from ..config.settings import MODEL_NAME
+from ..graph.state import TestState
 
 
 QUALITY_CRITERIA = (

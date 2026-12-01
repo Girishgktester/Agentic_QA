@@ -1,5 +1,5 @@
-from config.settings import get_llm
-from graph.state import TestState
+from ..config.settings import get_llm
+from ..graph.state import TestState
 
 
 def analyze_requirements(state: TestState) -> dict:

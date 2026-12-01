@@ -1,7 +1,7 @@
 # Agent 1 — Test Case Generation Agent Status Report
 
 **Assessment date:** 2026-11-30  
-**Scope:** `agent_1_testcase_generator/` and its root-level import-compatibility packages  
+**Scope:** `agent_1_testcase_generator/`
 **Assessment basis:** Direct inspection of source code, tests, configuration, fixtures, documentation, generated output, and execution of the Agent 1 pytest target.
 
 ## Executive status
@@ -65,7 +65,7 @@ The implementation is suitable for local QA-authoring experiments and determinis
 
 6. **Configuration and model access**
    - `config/settings.py` loads `agent_1_testcase_generator/.env` with `python-dotenv` and creates a `ChatOpenAI` client.
-   - Root-level packages such as `config`, `graph`, `nodes`, `prompts`, and `schemas` provide compatibility imports that point to the Agent 1 package.
+   - Agent 1 uses package-relative imports; root-level compatibility packages have been removed.
 
 ### LangGraph workflow
 
@@ -456,64 +456,49 @@ These are implementation-phase items for making the workflow production-ready ra
 ## 9. Important file structure
 
 ```text
-Agentic_QA/
+agent_1_testcase_generator/
 ├── AGENT_1_STATUS.md                         # This report
-├── README.md                                 # Root project documentation; partly stale on testing status
-├── .gitignore                                # Ignores .env, .venv, caches, DeepEval data, .commandcode
-├── agent_1_testcase_generator/
-│   ├── __init__.py
-│   ├── main.py                              # Interactive CLI entry point
-│   ├── pytest.ini                            # pytest configuration
-│   ├── requirements.txt                      # Pinned environment dependency list
-│   ├── .env                                  # Local ignored provider configuration
-│   ├── NODE_LEVEL_UNIT_TESTING.md            # Test preparation notes; partly stale
-│   ├── config/
-│   │   ├── __init__.py
-│   │   └── settings.py                       # dotenv loading, model, attempts, ChatOpenAI
-│   ├── graph/
-│   │   ├── __init__.py
-│   │   ├── state.py                          # TestState TypedDict
-│   │   ├── decisions.py                      # Review decision normalization/routing
-│   │   └── workflow.py                        # LangGraph StateGraph and MemorySaver
-│   ├── nodes/
-│   │   ├── __init__.py
-│   │   ├── document.py                        # Document loading
-│   │   ├── analysis.py                        # Requirement analysis
-│   │   ├── generation.py                      # Structured test generation
-│   │   ├── traceability.py                    # Acceptance-criterion extraction and mapping
-│   │   ├── evaluation.py                      # DeepEval validation
-│   │   ├── human_review.py                    # HITL interrupt
-│   │   └── save.py                            # Approved JSON persistence
-│   ├── prompts/
-│   │   └── __init__.py                        # No active prompt implementation in package
-│   ├── schemas/
-│   │   ├── __init__.py
-│   │   └── test_case.py                       # TestCase and TestCases Pydantic models
-│   ├── testcases/
-│   │   └── TC001.txt                          # Example login requirements
-│   ├── output/
-│   │   └── test_cases.json                    # Example generated output
-│   └── tests/
-│       ├── test_nodes.py                      # Document node tests
-│       ├── test_analysis.py                   # Analysis node tests
-│       ├── test_generation.py                 # Generation node and attempt-limit tests
-│       ├── test_evaluation.py                 # Evaluation node tests
-│       ├── test_schema.py                     # Pydantic output constraints
-│       ├── test_golden_quality.py             # Golden output-property regression suite
-│       ├── test_traceability.py               # Acceptance-criterion coverage tests
-│       ├── test_save.py                       # Persistence node tests
-│       ├── test_human_review.py               # HITL node tests
-│       ├── test_decisions.py                  # Decision function tests
-│       ├── test_workflow.py                   # Graph structure and quality-gate tests
-│       ├── test_workflow_decisions.py         # Approval/edit/rejection/checkpoint tests
-│       └── fakes/                             # Provider and workflow test doubles
-├── config/settings.py                         # Root compatibility re-export
-├── graph/workflow.py                          # Root compatibility re-export
-├── graph/decisions.py                         # Root compatibility re-export
-├── graph/state.py                             # Root compatibility re-export/module mirror
-├── nodes/*.py                                 # Root compatibility modules
-├── prompts/prompts.py                         # Root prompt compatibility re-export
-└── schemas/test_case.py                       # Root schema compatibility module
+├── IMPROVEMENTS.md                           # Agent 1 improvement roadmap
+├── NODE_LEVEL_UNIT_TESTING.md                # Test preparation notes
+├── __init__.py
+├── main.py                                   # Interactive CLI entry point
+├── pytest.ini                                # pytest configuration
+├── requirements.txt                          # Pinned environment dependency list
+├── config/
+│   └── settings.py                           # dotenv loading, model, attempts, ChatOpenAI
+├── graph/
+│   ├── state.py                              # TestState TypedDict
+│   ├── decisions.py                          # Review decision normalization/routing
+│   └── workflow.py                           # LangGraph StateGraph and MemorySaver
+├── nodes/
+│   ├── document.py                           # Document loading
+│   ├── analysis.py                           # Requirement analysis
+│   ├── generation.py                         # Structured test generation
+│   ├── traceability.py                       # Acceptance-criterion extraction and mapping
+│   ├── evaluation.py                         # DeepEval validation
+│   ├── human_review.py                       # HITL interrupt
+│   └── save.py                               # Approved JSON persistence
+├── prompts/
+├── schemas/
+│   └── test_case.py                          # TestCase and TestCases Pydantic models
+├── testcases/
+│   └── TC001.txt                             # Example login requirements
+├── output/
+│   └── test_cases.json                       # Example generated output
+└── tests/
+    ├── test_nodes.py                         # Document node tests
+    ├── test_analysis.py                      # Analysis node tests
+    ├── test_generation.py                    # Generation node and attempt-limit tests
+    ├── test_evaluation.py                    # Evaluation node tests
+    ├── test_schema.py                        # Pydantic output constraints
+    ├── test_golden_quality.py                # Golden output-property regression suite
+    ├── test_traceability.py                  # Acceptance-criterion coverage tests
+    ├── test_save.py                          # Persistence node tests
+    ├── test_human_review.py                  # HITL node tests
+    ├── test_decisions.py                     # Decision function tests
+    ├── test_workflow.py                      # Graph structure and quality-gate tests
+    ├── test_workflow_decisions.py            # Approval/edit/rejection/checkpoint tests
+    └── fakes/                                # Provider and workflow test doubles
 ```
 
 ## Verification boundary

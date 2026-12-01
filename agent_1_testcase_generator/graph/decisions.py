@@ -1,4 +1,4 @@
-from config.settings import MAX_ATTEMPTS
+from ..config.settings import MAX_ATTEMPTS
 from .state import TestState
 
 

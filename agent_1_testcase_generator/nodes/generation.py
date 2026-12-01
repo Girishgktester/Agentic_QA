@@ -1,6 +1,6 @@
-from config.settings import MAX_ATTEMPTS, get_llm
-from graph.state import TestState
-from schemas.test_case import TestCases
+from ..config.settings import MAX_ATTEMPTS, get_llm
+from ..graph.state import TestState
+from ..schemas.test_case import TestCases
 
 
 def generate_test_cases(state: TestState) -> dict:

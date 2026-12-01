@@ -1,8 +1,8 @@
 import re
 from typing import Dict, List
 
-from graph.state import TestState
-from schemas.test_case import TestCases
+from ..graph.state import TestState
+from ..schemas.test_case import TestCases
 
 
 CRITERION_PATTERN = re.compile(r"^\s*(\d+)[.)]\s+(.+?)\s*$")

@@ -18,7 +18,6 @@ The current example processes a login user story for OrangeHRM and can produce a
   - `edit`: provide feedback and regenerate the test case.
   - `reject`: end the workflow without saving an approved result.
 - Uses LangGraph `MemorySaver` checkpointing to resume the interrupted workflow.
-- Provides root-level compatibility packages such as `graph`, `nodes`, `config`, and `schemas` for imports when running from the repository root.
 
 ## Workflow
 
@@ -94,6 +93,8 @@ human_review
 ```text
 .
 ├── agent_1_testcase_generator/
+│   ├── AGENT_1_STATUS.md         # Agent 1 implementation status
+│   ├── IMPROVEMENTS.md           # Agent 1 improvement roadmap
 │   ├── config/
 │   │   └── settings.py          # Environment loading and LLM configuration
 │   ├── graph/
@@ -117,11 +118,15 @@ human_review
 │   ├── output/
 │   │   └── test_cases.json       # Example generated output
 │   └── requirements.txt
-├── config/                       # Root-level import compatibility wrappers
-├── graph/
-├── nodes/
-├── prompts/
-├── schemas/
+├── agent_2_automation_generator/ # Skeleton for automation-code generation
+│   ├── README.md
+│   ├── config/
+│   ├── graph/
+│   ├── nodes/
+│   ├── output/
+│   ├── prompts/
+│   ├── schemas/
+│   └── tests/
 ├── .gitignore
 └── README.md
 ```

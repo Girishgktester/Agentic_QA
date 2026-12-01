@@ -2,7 +2,7 @@ from pathlib import Path
 
 from langgraph.types import Command
 
-from graph.workflow import build_graph
+from .graph.workflow import build_graph
 
 
 def main() -> None:

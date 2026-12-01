@@ -1,6 +1,6 @@
 from langgraph.types import interrupt
 
-from graph.state import TestState
+from ..graph.state import TestState
 
 def human_review(_: TestState) -> dict:
     response = interrupt("Enter approve, edit, or reject with optional feedback")

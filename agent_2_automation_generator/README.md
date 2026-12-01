@@ -4,6 +4,8 @@ Agent 2 will generate automation code from test cases approved by Agent 1. It wi
 
 The input loader and test-case schema are implemented; the other Python and prompt files are placeholders.
 
+Implemented nodes use the shared `Agent2State` contract from `graph/state.py` for state fields and types.
+
 ## Structure
 
 ```text
@@ -44,6 +46,8 @@ agent_2_automation_generator/
 │   ├── test_code_generator.py
 │   ├── test_code_validator.py
 │   ├── test_code_saver.py
+│   ├── test_code_fixer.py
+│   ├── test_automation_executor.py
 │   └── test_executor.py
 └── output/
     ├── generated_tests/

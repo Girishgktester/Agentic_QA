@@ -7,7 +7,7 @@ def clean_code(text: str):
     return text.strip()
 
 
-def generate_autopmated_tests(state: Agent2State):
+def generate_autopmated_tests(state: Agent2State) -> Agent2State:
     print("Generating Playwright test using AI...")
 
     test_cases_json = "\n".join(

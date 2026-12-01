@@ -1,4 +1,5 @@
-from typing import TypedDict, List, Optional, Dict, Any
+from typing import TypedDict
+
 from ..schemas.test_case import TestCase
 
 
@@ -10,18 +11,17 @@ class Agent2State(TypedDict, total=False):
     playwright_project_path: str
 
     # Test cases
-    test_cases: List[TestCase]
+    test_cases: list[TestCase]
 
     # Page analysis
     page_snapshot: str
 
     # Code generation
     test_code: str
-    generated_test_path: str
     automated_output_file: str
 
     # Execution
-    run_result: Dict[str, Any]
+    run_result: str
     passed: bool
 
     # Retry and feedback
@@ -31,4 +31,4 @@ class Agent2State(TypedDict, total=False):
 
     # Workflow
     status: str
-    error: Optional[str]
+    error: str

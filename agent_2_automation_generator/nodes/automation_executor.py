@@ -5,7 +5,7 @@ import glob
 from ..graph.state import Agent2State
 
 
-def run_test(state: Agent2State):
+def run_test(state: Agent2State) -> Agent2State:
     print(f"Running the generated test (attempt {state['automation_attempts']})...")
     npx_command = "npx.cmd" if os.name == "nt" else "npx"
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))

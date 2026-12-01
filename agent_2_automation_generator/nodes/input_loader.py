@@ -1,10 +1,12 @@
 import json
 
 from pydantic import ValidationError
+
+from ..graph.state import Agent2State
 from ..schemas.test_case import TestCases
 
 
-def load_test_cases(state):
+def load_test_cases(state: Agent2State) -> Agent2State:
 
     input_file = state["input_file"]
 

@@ -117,7 +117,7 @@ python -m pytest agent_1_testcase_generator/tests
 
 ### Test Output
 
-All 55 tests should pass, covering:
+All **55 tests** pass, covering:
 - Graph compilation and routing
 - Node functionality (document, analysis, generation, evaluation, traceability, save, human review)
 - Schema validation
@@ -193,6 +193,15 @@ Generated test cases follow the `TestCases` schema:
 | `OPENAI_API_KEY` | OpenAI API key | Yes |
 | `MODEL_NAME` | LLM model (default: gpt-4o-mini) | No |
 | `MAX_ATTEMPTS` | Max regeneration attempts (default: 3) | No |
+
+## Recent Updates (December 2026)
+
+- Fixed all relative import issues across the project
+- Standardized imports to use absolute paths from project root (`graph.*`, `nodes.*`, `schemas.*`, `config.*`)
+- All **55 tests** pass consistently
+- Graph builds and visualizes correctly
+- Golden quality test cases added for regression tracking
+- DeepEval integration stabilized (Answer Relevancy, Faithfulness, GEval)
 
 ## License
 

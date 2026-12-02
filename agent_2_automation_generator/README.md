@@ -235,8 +235,9 @@ test('Verify login page', async ({ page }) => {
 - Fixed all relative import issues across the project
 - Standardized imports to use absolute paths from project root (`graph.*`, `nodes.*`, `schemas.*`, `config.*`)
 - Fixed pytest configuration (`pythonpath = ..`) compatibility
-- All 13 tests now pass consistently
+- All **17 tests** now pass consistently
 - Graph builds and visualizes correctly
+- DeepEval validation integrated (Answer Relevancy, Faithfulness, Hallucination, Automation Quality)
 
 ## License
 
